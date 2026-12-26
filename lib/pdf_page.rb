@@ -122,9 +122,10 @@ class PdfPage
     @enum.next
   end
 
+  # Blank text may be non-breaking spaces, which `strip` leaves behind
   def skip_any_blank_entries
     text_node = @enum.peek
-    while text_node.text.strip == ""
+    while text_node.text.match?(/\A[[:space:]]*\z/)
       @enum.next
       text_node = @enum.peek
     end

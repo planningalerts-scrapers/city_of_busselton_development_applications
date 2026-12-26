@@ -106,5 +106,7 @@ Notes:
 * html2xml may merge text from two columns, which may cause classification issues, we handle this by 
   * moving the 2nd word from council reference to address if present, eg: "BAC26/0109 Certified:"
   * moving dates at the end of addresses to date_received and ignoring multiple dates for date_received
-  * 
+* Since late 2026, sections can have blank bold text between rows. Older pdftohtml versions (as on morph.io)
+  appear to give it as non-breaking spaces, which Ruby's `strip` keeps, so blank text is matched with
+  `[[:space:]]`. Otherwise it is read as a table heading and most rows get joined to the row before.
 
